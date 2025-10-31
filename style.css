@@ -7,7 +7,7 @@
 
 
 .grid {
-  background-color: grey;
+  background-color: #cecece;
   width: 500px;
   height: 500px;
   display: flex;
@@ -20,6 +20,10 @@
 }
 
 .square {
-  border: 1px solid black;
   flex-grow: 1;
 }
+
+.active {
+  background-color: black;
+}
+
