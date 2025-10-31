@@ -8,9 +8,42 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>]
-  <button class="size button">Choose side length</button>
   <h1>Etch-a-sketch</h1>
-  <div class="grid">
+  <div class="container">
+    <div class="commands">
+      <div class="size range container">
+        <p class="size description">Choose grid side length</p>
+        <input class="size" type="range" min="5" max="100" value="16"/>
+        <p class="size number"></p>
+      </div>
+      <div class="opacity range container">
+        <p class="opacity description">Choose Opacity (%)</p>
+        <input class="opacity" type="range" min="1" max="100" value="100" />
+        <p class="opacity number"></p>
+      </div>
+      <div class="color container">
+        <p class="color description">Choose Color</p>
+        <div class="r range container">
+          <p class="r description">R</p>
+          <input class="color r" type="range" min="0" max="100" value="0" />
+          <p class="r number"></p>
+        </div>
+        <div class="g range container">
+          <p class="g description">G</p>
+          <input class="color g" type="range" min="0" max="100" value="0" />
+          <p class="g number"></p>
+        </div>
+        <div class="b range container">
+          <p class="b description">B</p>
+          <input class="color b" type="range" min="0" max="100" value="0" />
+          <p class="b number"></p>
+        </div>
+      </div>
+
+    </div>  
+    <div class="grid">
+  </div>
+  
     
   </div>
 </body>

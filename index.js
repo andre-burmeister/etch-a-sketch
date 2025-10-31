@@ -38,7 +38,7 @@ const chooseSideLength = () => {
   });
 };
 
-makeGrid(128);
+makeGrid(16);
 chooseSideLength();
 
 
