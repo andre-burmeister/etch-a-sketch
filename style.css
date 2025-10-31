@@ -6,6 +6,12 @@
 }
 
 
+.color.image {
+  width: 100px;
+  height: 100px;
+}
+
+
 .grid {
   background-color: #cecece;
   width: 500px;
@@ -21,9 +27,5 @@
 
 .square {
   flex-grow: 1;
-}
-
-.active {
-  background-color: black;
 }
 

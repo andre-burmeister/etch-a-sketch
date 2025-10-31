@@ -1,4 +1,21 @@
 
+const rgbaToStr = (r, g, b, a) => `rgba(${r}, ${g}, ${b}, ${a})`
+
+const rgbaToArr = (rgbaStr) => rgbaStr
+  .replace("rgba(", "")
+  .replace("rgb(", "")
+  .replace(")", "")
+  .split(", ")
+  .map(parseFloat);
+
+const getCurColor = () => {
+    const colorImage = document.querySelector('.color.image');
+    const backgroundColor = colorImage.style.backgroundColor;
+    const curColor = rgbaToArr(backgroundColor);
+    if (curColor.length === 3) curColor.push(1);
+    return curColor
+}
+
 const makeGrid = (size) => {
   const gridContainer = document.querySelector('.grid');
   for (let i = 0; i < size; i++) {
@@ -15,31 +32,52 @@ const makeGrid = (size) => {
 
   gridContainer.addEventListener('mouseover', (e) => {
     const square = e.target;
-    square.classList.add("active");
+    const color = rgbaToStr(...getCurColor());
+    square.style.backgroundColor = color;
   });
-
 };
 
 const changeSideLength = (size) => {
   const gridContainer = document.querySelector('.grid');
   gridContainer.replaceChildren();
-  makeGrid(size)
+  makeGrid(size, getCurColor());
+};
+
+const changeColor = (rgba, value) => {
+  const rgbaArr = getCurColor();
+  let newRGBAArr = [...rgbaArr];
+  const indexRGBA = ['r', 'g', 'b', 'opacity'];
+  newRGBAArr[indexRGBA.indexOf(rgba)] = value;
+  const newRGBAStr = rgbaToStr(...newRGBAArr);
+
+  const colorImage = document.querySelector('.color.image');
+  colorImage.style.backgroundColor = newRGBAStr;
 }
 
-const chooseSideLength = () => {
-  const button = document.querySelector('button.size');
-  button.addEventListener('click', (e) => {
-    let size = prompt("Choose grid side length. Type an integer number between 5 and 100.");
-    while (![...size].every(v => "0123456789".includes(v)) || parseInt(size) < 5 || parseInt(size) > 100) {
-      console.log(size)
-      size = prompt("Invalid input. Grid side length must be an integer number between 1 and 100.");
-    };
-    changeSideLength(parseInt(size));
+const changeFunction = (n, className) => {
+  if (className === 'size') {
+    changeSideLength(n);
+  } else { // Change in color
+    changeColor(className, n);
+  }
+}
+
+const activateRangeInput = () => {
+  const commands = document.querySelector('.commands');
+  commands.addEventListener('input', (e) => {
+    const value = e.target.value;
+    const targetClass = e.target.className;
+    changeFunction(parseFloat(value), targetClass);
   });
 };
 
+const initialColor = rgbaToStr(0, 0, 0, 1);
+
+const colorImage = document.querySelector('.color.image');
+colorImage.style.backgroundColor = initialColor;
+
 makeGrid(16);
-chooseSideLength();
+activateRangeInput();
 
 
 
