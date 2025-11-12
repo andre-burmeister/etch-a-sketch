@@ -5,12 +5,54 @@
   padding: 0;
 }
 
-
-.color.image {
-  width: 100px;
-  height: 100px;
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 100vh;
 }
 
+.header {
+  text-align: center;
+  background-color: #00c4d6;
+  color: #001d1f;
+  padding: 10px;
+}
+
+.container {
+  display: flex;
+  align-items: stretch;
+  flex-grow: 1;
+}
+
+.commands {
+  padding: 30px 20px;
+  background-color: #00807e;
+}
+
+.commands > *, .color.container > * {
+  display: block;
+  flex-grow: 0;
+  margin-bottom: 10px;
+}
+
+.color-image-container {
+  background-color: white;
+  padding: 10px;
+}
+
+.color-image {
+  width: 100px;
+  height: 100px;
+  margin: auto;
+}
+
+.grid-container {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 .grid {
   background-color: #cecece;

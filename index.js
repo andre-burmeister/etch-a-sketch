@@ -9,7 +9,7 @@ const rgbaToArr = (rgbaStr) => rgbaStr
   .map(parseFloat);
 
 const getCurColor = () => {
-    const colorImage = document.querySelector('.color.image');
+    const colorImage = document.querySelector('.color-image');
     const backgroundColor = colorImage.style.backgroundColor;
     const curColor = rgbaToArr(backgroundColor);
     if (curColor.length === 3) curColor.push(1);
@@ -50,7 +50,7 @@ const changeColor = (rgba, value) => {
   newRGBAArr[indexRGBA.indexOf(rgba)] = value;
   const newRGBAStr = rgbaToStr(...newRGBAArr);
 
-  const colorImage = document.querySelector('.color.image');
+  const colorImage = document.querySelector('.color-image');
   colorImage.style.backgroundColor = newRGBAStr;
 }
 
@@ -73,7 +73,7 @@ const activateRangeInput = () => {
 
 const initialColor = rgbaToStr(0, 0, 0, 1);
 
-const colorImage = document.querySelector('.color.image');
+const colorImage = document.querySelector('.color-image');
 colorImage.style.backgroundColor = initialColor;
 
 makeGrid(16);
