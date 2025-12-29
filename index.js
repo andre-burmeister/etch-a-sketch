@@ -1,5 +1,5 @@
 
-const rgbaToStr = (r, g, b, a) => `rgba(${r}, ${g}, ${b}, ${a})`
+const rgbaToStr = (r, g, b, a) => `rgba(${r}, ${g}, ${b}, ${a ? a : 1})`;
 
 const rgbaToArr = (rgbaStr) => rgbaStr
   .replace("rgba(", "")
@@ -14,6 +14,15 @@ const getCurColor = () => {
     const curColor = rgbaToArr(backgroundColor);
     if (curColor.length === 3) curColor.push(1);
     return curColor
+}
+
+const addColors = (oldRGB, addRGBA) => {
+  const opacity = addRGBA[3];
+  let newRGBA = [];
+  for (let i=0; i<3; i++) {
+    newRGBA.push(addRGBA[i] * opacity + oldRGB[i] * (1 - opacity));
+  };
+  return newRGBA;
 }
 
 const makeGrid = (size) => {
@@ -32,8 +41,9 @@ const makeGrid = (size) => {
 
   gridContainer.addEventListener('mouseover', (e) => {
     const square = e.target;
-    const color = rgbaToStr(...getCurColor());
-    square.style.backgroundColor = color;
+    const newColor = getCurColor();
+    const oldColor = square.style?.backgroundColor ? rgbaToArr(square.style.backgroundColor) : [255, 255, 255];
+    square.style.backgroundColor = rgbaToStr(...addColors(oldColor, newColor));
   });
 };
 

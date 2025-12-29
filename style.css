@@ -10,6 +10,7 @@ body {
   flex-direction: column;
   align-items: stretch;
   min-height: 100vh;
+  background-color: #cecece;
 }
 
 .header {
@@ -55,7 +56,7 @@ body {
 }
 
 .grid {
-  background-color: #cecece;
+  background-color: white;
   width: 500px;
   height: 500px;
   display: flex;
